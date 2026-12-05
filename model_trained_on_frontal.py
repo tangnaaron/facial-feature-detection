@@ -162,7 +162,7 @@ def visualize_landmarks(image, actual_points, predicted_points, epoch):
 
     plt.savefig(f"model_results/facial_landmarks_epoch_{epoch}.png", bbox_inches="tight", dpi=300)
 
-def plot_losses(train_losses, val_losses):
+def plot_losses(train_losses, val_losses, file):
 
     epochs = range(1, len(train_losses) + 1)
 
@@ -194,7 +194,7 @@ def plot_losses(train_losses, val_losses):
 
     plt.xticks(epochs)
 
-    plt.savefig(f"model_results/losses.png", bbox_inches="tight", dpi=300)
+    plt.savefig(file, bbox_inches="tight", dpi=300)
 
 if __name__ == "__main__":
     project_dir = os.path.dirname(os.path.abspath(__file__))
@@ -341,4 +341,4 @@ if __name__ == "__main__":
                 )
 
     # Plot training and validation losses
-    plot_losses(training_losses, validation_losses)
+    plot_losses(training_losses, validation_losses, "model_results/losses.png")
